@@ -1,0 +1,125 @@
+/* ============================================================
+   Tema Inventario CIFP — basado en la identidad de cifpcuenca.es
+   Valores tomados del tema de la web (tpl_cifpcuenca2021):
+     primario #e86b1c, secundario #464747, fondo claro #f8f9fb,
+     fuentes Raleway (títulos) y Lato (texto).
+   Se carga sobre Bootstrap 5.3 (mismo framework que la web del centro).
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Raleway:wght@400;600;700&display=swap');
+
+:root {
+  --cifp-primary: #e86b1c;
+  --cifp-primary-dark: #c95a12;
+  --cifp-primary-darker: #b8510f;
+  --cifp-secondary: #464747;
+  --cifp-bg-light: #f8f9fb;
+  --cifp-border: #dee2e6;
+  --cifp-muted: #6c757d;
+  --cifp-font-body: 'Lato', sans-serif;
+  --cifp-font-heading: 'Raleway', sans-serif;
+
+  /* Sobrescribe variables de Bootstrap */
+  --bs-primary: var(--cifp-primary);
+  --bs-primary-rgb: 232, 107, 28;
+  --bs-secondary: var(--cifp-secondary);
+  --bs-secondary-rgb: 70, 71, 71;
+  --bs-body-font-family: var(--cifp-font-body);
+  --bs-body-color: var(--cifp-secondary);
+  --bs-body-bg: var(--cifp-bg-light);
+  --bs-link-color: var(--cifp-primary-dark);
+  --bs-link-hover-color: var(--cifp-primary-darker);
+  --bs-border-color: var(--cifp-border);
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand { font-family: var(--cifp-font-heading); }
+
+/* Cabecera y navegación */
+.cifp-topbar   { background: var(--cifp-secondary); color: #fff; font-size: .85rem; }
+.cifp-topbar a { color: #fff; text-decoration: none; }
+.cifp-header   { background: #fff; border-bottom: 3px solid var(--cifp-primary); }
+/* Menú principal: enlaces con forma de botón */
+.cifp-nav { padding-block: .6rem; background: var(--cifp-bg-light); }
+.cifp-nav .navbar-nav { gap: .4rem; }
+.cifp-nav .nav-link {
+  font-family: var(--cifp-font-heading); font-weight: 600; color: var(--cifp-secondary);
+  background: #fff; border: 1px solid var(--cifp-border); border-radius: 999px;
+  padding: .45rem 1.1rem; display: inline-flex; align-items: center; gap: .45rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+  transition: background-color .15s, color .15s, border-color .15s, box-shadow .15s, transform .15s;
+}
+.cifp-nav .nav-link:hover, .cifp-nav .nav-link:focus-visible {
+  color: var(--cifp-primary-dark); border-color: var(--cifp-primary);
+  background: rgba(232, 107, 28, .08); transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(232, 107, 28, .18);
+}
+.cifp-nav .nav-link.active, .cifp-nav .nav-link.show {
+  color: #fff; background: var(--cifp-primary); border-color: var(--cifp-primary);
+  box-shadow: 0 3px 10px rgba(232, 107, 28, .35);
+}
+.cifp-nav .dropdown-menu { border: 1px solid var(--cifp-border); border-radius: .75rem; box-shadow: 0 8px 24px rgba(0, 0, 0, .1); padding: .4rem; margin-top: .4rem; }
+.cifp-nav .dropdown-item { border-radius: .5rem; padding: .45rem .9rem; font-weight: 600; }
+.cifp-nav .dropdown-item:hover { background: rgba(232, 107, 28, .1); color: var(--cifp-primary-dark); }
+@media (max-width: 991.98px) {
+  .cifp-nav .navbar-nav { padding-top: .75rem; }
+  .cifp-nav .nav-link { justify-content: center; border-radius: .75rem; }
+}
+
+/* Filtros en forma de botón (nav-pills): grupo segmentado */
+.nav-pills { --bs-nav-pills-link-active-bg: var(--cifp-primary); gap: .5rem; }
+.nav-pills .nav-link {
+  font-family: var(--cifp-font-heading); font-weight: 600; color: var(--cifp-secondary);
+  background: #fff; border: 1px solid var(--cifp-border); border-radius: .6rem;
+  padding: .5rem 1rem; display: inline-flex; align-items: center; gap: .5rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+  transition: background-color .15s, color .15s, border-color .15s, box-shadow .15s;
+}
+.nav-pills .nav-link:hover { color: var(--cifp-primary-dark); border-color: var(--cifp-primary); background: rgba(232, 107, 28, .08); }
+.nav-pills .nav-link.active {
+  color: #fff; background: var(--cifp-primary); border-color: var(--cifp-primary);
+  box-shadow: 0 3px 10px rgba(232, 107, 28, .3);
+}
+.nav-pills .nav-link .badge { background: var(--cifp-bg-light) !important; color: var(--cifp-secondary) !important; border-radius: 999px; font-weight: 700; }
+.nav-pills .nav-link.active .badge { background: rgba(255, 255, 255, .25) !important; color: #fff !important; }
+
+/* Pestañas de la ficha */
+.nav-tabs { --bs-nav-tabs-link-active-color: var(--cifp-primary-dark); --bs-nav-tabs-border-color: var(--cifp-border); }
+.nav-tabs .nav-link { font-family: var(--cifp-font-heading); font-weight: 600; color: var(--cifp-secondary); }
+.nav-tabs .nav-link:hover { color: var(--cifp-primary-dark); }
+.nav-tabs .nav-link.active { border-top: 3px solid var(--cifp-primary); }
+
+/* Botones */
+.btn-primary {
+  --bs-btn-bg: var(--cifp-primary);        --bs-btn-border-color: var(--cifp-primary);
+  --bs-btn-hover-bg: var(--cifp-primary-dark);   --bs-btn-hover-border-color: var(--cifp-primary-dark);
+  --bs-btn-active-bg: var(--cifp-primary-darker); --bs-btn-active-border-color: var(--cifp-primary-darker);
+  --bs-btn-color: #fff; --bs-btn-hover-color: #fff; --bs-btn-active-color: #fff;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--cifp-primary-dark);      --bs-btn-border-color: var(--cifp-primary);
+  --bs-btn-hover-bg: var(--cifp-primary);        --bs-btn-hover-border-color: var(--cifp-primary);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--cifp-primary-dark);  --bs-btn-active-border-color: var(--cifp-primary-dark);
+}
+
+/* Tarjetas, tablas, formularios */
+.card { border-color: var(--cifp-border); background: #fff; }
+.card-header { background: #fff; border-bottom: 2px solid var(--cifp-primary); font-family: var(--cifp-font-heading); font-weight: 600; }
+.table thead th { background: var(--cifp-secondary); color: #fff; font-family: var(--cifp-font-heading); font-weight: 600; }
+.table-hover tbody tr:hover { --bs-table-hover-bg: rgba(232, 107, 28, .08); }
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+  border-color: var(--cifp-primary); box-shadow: 0 0 0 .2rem rgba(232, 107, 28, .25);
+}
+.form-check-input:checked { background-color: var(--cifp-primary); border-color: var(--cifp-primary); }
+.page-link { color: var(--cifp-primary-dark); }
+.page-item.active .page-link { background: var(--cifp-primary); border-color: var(--cifp-primary); color: #fff; }
+
+/* Insignias de estado del elemento */
+.estado-alta               { background: #2e7d32; color: #fff; }
+.estado-baja               { background: var(--cifp-secondary); color: #fff; }
+.estado-pendiente_retirada { background: var(--cifp-primary); color: #fff; }
+.estado-obsoleto           { background: var(--cifp-muted); color: #fff; }
+.estado-deslocalizado      { background: #b02a37; color: #fff; }
+
+/* Pie */
+.cifp-footer { background: var(--cifp-secondary); color: #fff; font-size: .9rem; }
+.cifp-footer a { color: #fff; }
